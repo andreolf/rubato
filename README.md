@@ -2,6 +2,10 @@
 
 **Speed up your videos dynamically and save time. Not 1.5x everywhere: slow for the takeaways, fast through the filler.**
 
+[![Rubato playing a sample talk: 1.5x on filler, 2.0x through silence, 1.2x on ordinary talk, 1.0x on the key takeaway](docs/demo/rubato-demo.gif)](docs/demo/rubato-demo.mp4)
+
+<sub>Two excerpts of the sample talk from the web demo, at the speeds Rubato chose for it ([plan](docs/demo/sample-plan.json)). [With sound (MP4)](docs/demo/rubato-demo.mp4), rebuilt by [`docs/demo/make_demo.py`](docs/demo/make_demo.py).</sub>
+
 Rubato is an open-source agent skill for Claude Code, Claude apps, Codex, Cursor and anything else that reads `SKILL.md`, an MCP server, a command-line tool built on ffmpeg, and a web demo. It applies **variable playback speed** to a video or audio file based on what is being said: you give it a baseline speed, it transcribes the recording, slows down for the takeaways, lists and key numbers, speeds up the filler and rambling, and races through silence. Pitch is preserved and nothing is cut.
 
 Good for lectures, talks, meeting recordings, screen recordings, tutorials, demos, podcasts and voice memos.
