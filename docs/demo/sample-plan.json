@@ -1,0 +1,127 @@
+{
+ "rubato": 1,
+ "source": "space/static/sample.m4a",
+ "duration": 54.28,
+ "fps": null,
+ "settings": {
+  "slow": 1.0,
+  "base": 1.2,
+  "fast": 1.5,
+  "silence": 2.0,
+  "spread": 0.3,
+  "silence_db": -42.2
+ },
+ "notes": [],
+ "highlights": [
+  {
+   "start": 0.0,
+   "end": 3.38,
+   "kind": "filler",
+   "text": "Hi everyone, welcome back, can you all hear me okay?"
+  },
+  {
+   "start": 3.8,
+   "end": 6.72,
+   "kind": "filler",
+   "text": "Give me a second, let me just find the right slide."
+  },
+  {
+   "start": 21.51,
+   "end": 34.39,
+   "kind": "list",
+   "text": "Anyway, there are three things you need to know about pricing, number one, nobody reads the pricing page, number two, annual plans cutchurn by 40%, number three, discounts train customers to wait."
+  },
+  {
+   "start": 44.07,
+   "end": 50.49,
+   "kind": "takeaway",
+   "text": "Here is the key takeaway, raise prices before you add features, because price is the fastest lever you have."
+  },
+  {
+   "start": 51.15,
+   "end": 53.91,
+   "kind": "filler",
+   "text": "Thanks for watching, and see you next week."
+  }
+ ],
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 6.8,
+   "speed": 1.5,
+   "reason": "content:filler"
+  },
+  {
+   "start": 6.8,
+   "end": 9.4,
+   "speed": 2.0,
+   "reason": "pause"
+  },
+  {
+   "start": 9.4,
+   "end": 20.3,
+   "speed": 1.2,
+   "reason": "base"
+  },
+  {
+   "start": 20.3,
+   "end": 21.5,
+   "speed": 2.0,
+   "reason": "pause"
+  },
+  {
+   "start": 21.5,
+   "end": 34.6,
+   "speed": 1.0,
+   "reason": "content:list"
+  },
+  {
+   "start": 34.6,
+   "end": 36.1,
+   "speed": 2.0,
+   "reason": "pause"
+  },
+  {
+   "start": 36.1,
+   "end": 43.1,
+   "speed": 1.2,
+   "reason": "base"
+  },
+  {
+   "start": 43.1,
+   "end": 44.07,
+   "speed": 2.0,
+   "reason": "pause"
+  },
+  {
+   "start": 44.07,
+   "end": 50.6,
+   "speed": 1.0,
+   "reason": "content:takeaway"
+  },
+  {
+   "start": 50.6,
+   "end": 51.15,
+   "speed": 2.0,
+   "reason": "pause"
+  },
+  {
+   "start": 51.15,
+   "end": 54.28,
+   "speed": 1.5,
+   "reason": "content:filler"
+  }
+ ],
+ "stats": {
+  "segments": 11,
+  "source_seconds": 54.28,
+  "output_seconds": 44.58,
+  "effective_speed": 1.218,
+  "source_seconds_by_speed": {
+   "1.00": 19.6,
+   "1.20": 17.9,
+   "1.50": 9.9,
+   "2.00": 6.8
+  }
+ }
+}
