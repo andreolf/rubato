@@ -160,7 +160,7 @@ def page_view(request, path: str) -> None:
 
 
 ACTIONS = ("seen", "engaged", "deep", "pick", "file", "sample", "err", "agents", "guide",
-           "github", "claude", "feedback", "copy", "leave")
+           "github", "claude", "feedback", "copy", "leave", "demo")
 _sent = {"day": "", "n": collections.Counter()}
 
 

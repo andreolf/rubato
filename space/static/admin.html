@@ -229,7 +229,7 @@ function render() {
 
   const actName = {pick: "Opened the file chooser", file: "Chose or dropped a file", sample: "Clicked the sample talk",
     err: "Saw an error message", deep: "Scrolled past half the page", agents: "Clicked “Use it in Claude”", guide: "Opened the connector guide",
-    github: "Clicked a GitHub link", claude: "Clicked through to Claude's directory", feedback: "Clicked a feedback link", copy: "Copied text from the page"};
+    github: "Clicked a GitHub link", claude: "Clicked through to Claude's directory", feedback: "Clicked a feedback link", copy: "Copied text from the page", demo: "Turned on or played the demo clip"};
   list("actions", (data.actions || []).map(a => [actName[a[0]] || a[0], a[1]]), "Action", "Nothing recorded in this period yet.");
   list("stay", data.stay || [], "Time on page", "Nothing recorded in this period yet.");
   list("devices", data.devices || [], "Device", "Nothing recorded in this period yet.");
