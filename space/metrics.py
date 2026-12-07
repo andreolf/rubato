@@ -237,7 +237,7 @@ def _events():
 
 
 def _blank() -> dict:
-    return {"visitors": 0, "views": 0, "started": 0, "done": 0, "failed": 0, "downloads": 0,
+    return {"visitors": 0, "real": 0, "views": 0, "started": 0, "done": 0, "failed": 0, "downloads": 0,
             "source_seconds": 0.0, "saved_seconds": 0.0, "took_seconds": 0.0}
 
 
@@ -258,9 +258,10 @@ def stats(days: int = 30) -> dict:
     before = {(today - datetime.timedelta(days=i)).isoformat() for i in range(days, days * 2)}
 
     totals, previous, all_time = _blank(), _blank(), _blank()
-    per_day = {d: {"date": d, "visitors": 0, "views": 0, "upload": 0, "sample": 0,
+    per_day = {d: {"date": d, "visitors": 0, "real": 0, "views": 0, "upload": 0, "sample": 0,
                    "connector": 0, "failed": 0} for d in dates}
     seen = collections.defaultdict(set)            # day -> visitor ids, for daily uniques
+    loaded = collections.defaultdict(set)          # day -> visitor ids whose browser ran the page
     funnel = {k: set() for k in ("visited", "started", "finished", "downloaded")}
     refs, bots, errors, langs, kinds = (collections.Counter() for _ in range(5))
     recent = collections.deque(maxlen=40)
@@ -293,6 +294,14 @@ def stats(days: int = 30) -> dict:
         elif kind == "act":
             steps_since = steps_since or day
             a = ev.get("a")
+            # a fetch that never runs the page script is a bot or a link preview, so the
+            # headline visitor count is the visitors whose page reported that it loaded
+            if a == "seen" and v and v not in loaded[day]:
+                loaded[day].add(v)
+                for b in buckets:
+                    b["real"] += 1
+                if here:
+                    per_day[day]["real"] += 1
             if not here:
                 continue
             if a == "seen":
