@@ -44,4 +44,10 @@ footer{max-width:720px;margin:0 auto;padding:0 24px 48px;font-size:14.5px;color:
 <nav class="more" aria-label="More guides"><h2>More guides</h2><ul>{{MORE}}</ul></nav>
 </main>
 <footer>Rubato · free and open source, MIT license · <a href="{{REPO}}">GitHub</a> · <a href="/privacy">Privacy</a></footer>
+
+<script>
+/* Anonymous count that this page loaded in a browser. No content, no cookies. See /privacy. */
+try{var b=new Blob(['{"a":"seen"}'],{type:'text/plain'});
+  if(navigator.sendBeacon)navigator.sendBeacon('/api/e',b);else fetch('/api/e',{method:'POST',body:b,keepalive:true})}catch(e){}
+</script>
 </body></html>

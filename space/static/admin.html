@@ -93,7 +93,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--muted);font-size:13.5
   <div class="tiles" id="tiles"></div>
 
   <div class="grid2">
-    <div class="card"><h2>Visitors per day</h2><p class="sub">People who opened the site, counted once a day. Crawlers are left out.</p>
+    <div class="card"><h2>Visitors per day</h2><p class="sub" id="visitorsSub">People who opened the site, counted once a day. Crawlers are left out.</p>
       <div class="chart" id="cVisitors"></div></div>
     <div class="card"><h2>Recordings processed per day</h2><p class="sub">Finished jobs, by where they came from.</p>
       <div class="legend"><span><i style="background:var(--s1)"></i>Upload</span><span><i style="background:var(--s2)"></i>Sample</span><span><i style="background:var(--s3)"></i>Connector</span></div>
@@ -194,19 +194,26 @@ function render() {
     $("storage").innerHTML = `<div class="note">Counting since ${data.first_day ? dayLabel(data.first_day) : "today"}. ${st.mode === "dataset" ? "Backed up to the private dataset <code>" + esc(st.repo) + "</code> every 10 minutes." : "Stored on the server's permanent disk."}${busy}</div>`;
 
   const ended = t.done + t.failed, rate = ended ? Math.round(t.done / ended * 100) + "%" : "–";
+  // once pages report that they loaded, a visitor is a browser that ran the page; a fetch
+  // that never did is a bot or a link preview and only appears as "fetched a page"
+  const tracked = !!data.steps_since, vk = tracked ? "real" : "visitors";
+  const fetched = data.days.filter(d => !tracked || d.date >= data.steps_since).reduce((s, d) => s + d.visitors, 0);
+  const partial = tracked && data.days[0].date < data.steps_since ? `, since ${dayLabel(data.steps_since)}` : "";
   $("tiles").innerHTML =
-    tile("Visitors", num(t.visitors), change(t.visitors, p.visitors) || num(a.visitors) + " all time") +
+    tile("Visitors", num(t[vk]), tracked ? `of ${num(fetched)} that fetched a page${partial}`
+      : change(t.visitors, p.visitors) || num(a.visitors) + " all time") +
     tile("Recordings processed", num(t.done), change(t.done, p.done) || num(a.done) + " all time") +
     tile("Success rate", rate, ended ? `${num(t.failed)} of ${num(ended)} failed` : "No jobs yet") +
     tile("Viewing time saved", span(t.saved_seconds), t.done ? `from ${span(t.source_seconds)} of recordings` : "") +
     tile("Downloads", num(t.downloads), t.done ? `${Math.round(t.downloads / t.done * 100)}% of finished jobs` : "");
 
-  bars("cVisitors", data.days, [["visitors", "Visitors", "var(--s1)"]]);
+  bars("cVisitors", data.days, [[vk, "Visitors", "var(--s1)"]]);
+  if (tracked) $("visitorsSub").textContent = "People whose browser loaded a page, counted once a day. Bots and link previews, which fetch a page without running it, are left out." + (partial ? ` Counted${partial.slice(1)}.` : "");
   bars("cJobs", data.days, [["upload", "Upload", "var(--s1)"], ["sample", "Sample", "var(--s2)"], ["connector", "Connector", "var(--s3)"]]);
-  $("dayTable").innerHTML = "<table><tr><th>Day</th><th class='num'>Visitors</th><th class='num'>Page views</th><th class='num'>Upload</th><th class='num'>Sample</th><th class='num'>Connector</th><th class='num'>Failed</th></tr>" +
-    data.days.slice().reverse().map(d => `<tr><td>${dayLabel(d.date)}</td>${["visitors", "views", "upload", "sample", "connector", "failed"].map(k => `<td class="num">${num(d[k])}</td>`).join("")}</tr>`).join("") + "</table>";
+  $("dayTable").innerHTML = "<table><tr><th>Day</th><th class='num'>Visitors</th>" + (tracked ? "<th class='num'>Fetched a page</th>" : "") + "<th class='num'>Page views</th><th class='num'>Upload</th><th class='num'>Sample</th><th class='num'>Connector</th><th class='num'>Failed</th></tr>" +
+    data.days.slice().reverse().map(d => `<tr><td>${dayLabel(d.date)}</td>${(tracked ? ["real", "visitors"] : ["visitors"]).concat(["views", "upload", "sample", "connector", "failed"]).map(k => `<td class="num">${num(d[k])}</td>`).join("")}</tr>`).join("") + "</table>";
 
-  const f = data.funnel, tracked = !!data.steps_since;
+  const f = data.funnel;
   const steps = tracked
     ? [["Opened the site", f.visited], ["Loaded in a real browser", f.real], ["Scrolled, clicked or typed", f.engaged],
        ["Chose a file or the sample", f.tried], ["Started a job", f.started], ["Got a result", f.finished], ["Downloaded it", f.downloaded]]
