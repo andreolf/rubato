@@ -569,6 +569,17 @@ async def sitemap():
     return PlainTextResponse(body, media_type="application/xml")
 
 
+@app.get("/demo.mp4")
+def demo_clip():
+    # deployed copies sit next to the other static files; a checkout serves the one in docs/
+    for path in (os.path.join(STATIC, "demo.mp4"),
+                 os.path.join(HERE, "..", "docs", "demo", "rubato-demo.mp4")):
+        if os.path.exists(path):
+            return FileResponse(path, media_type="video/mp4",
+                                headers={"Cache-Control": "public, max-age=86400"})
+    raise HTTPException(404, "No demo clip on this server.")
+
+
 @app.get("/icon.png")
 async def icon():
     return FileResponse(os.path.join(STATIC, "icon.png"), media_type="image/png")

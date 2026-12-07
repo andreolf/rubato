@@ -155,6 +155,9 @@ details.cfg{margin-top:10px}details.cfg summary{cursor:pointer;font-size:13.5px;
 .foragents h3{margin:0 0 6px;color:var(--ink);font-size:16px}
 .foragents p{margin:6px 0}.foragents ol{margin:8px 0;padding-left:20px}.foragents li{margin:5px 0}
 .foragents .code{font-size:12.5px;word-break:break-word}
+.demo{margin:8px auto 0;max-width:680px;text-align:center}
+.demo video{display:block;width:100%;aspect-ratio:16/9;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px -28px rgba(40,30,10,.25)}
+.demo figcaption{margin-top:10px;color:var(--muted);font-size:14px}
 .heroact{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
 .lead b{color:var(--ink);font-weight:600}
 pre{margin:10px 0 0;background:var(--ink);color:#f3efe8;border-radius:12px;padding:14px 16px;overflow:auto;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -206,6 +209,11 @@ footer .fine{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <a class="btn ghost" href="#agents">Use it in Claude: connector, skill, MCP</a>
   </div>
 </div>
+
+<figure class="demo">
+  <video id="demo" src="/demo.mp4" muted loop playsinline controls preload="metadata" aria-label="Rubato playing a sample talk: 1.5x on filler, 2.0x through silence, 1.2x on ordinary talk and 1.0x on the key takeaway"></video>
+  <figcaption>The sample talk at the speeds Rubato chose for it: 54 seconds become 44, and nothing is cut. Turn the sound on to hear it.</figcaption>
+</figure>
 
 <div class="tool" id="tool" aria-live="polite">
   <!-- 1. upload -->
@@ -535,6 +543,11 @@ footer .fine{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     if(h.indexOf('/issues/')>=0)ev('feedback');else if(h.indexOf('github.com')>=0)ev('github');
     else if(h.indexOf('claude.ai')>=0)ev('claude');else if(h==='#agents')ev('agents');else if(h==='/connector')ev('guide')});
   document.addEventListener('copy',function(){ev('copy')});
+  /* the demo clip plays silently by itself unless the visitor asked for less motion; using its controls is counted */
+  var dv=g('demo'),auto=!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+  if(auto){var pl=dv.play();if(pl&&pl.catch)pl.catch(function(){})}
+  dv.addEventListener('volumechange',function(){ev('demo')});
+  dv.addEventListener('play',function(){if(!auto)ev('demo')});
   /* time the page was actually on screen; a tab opened in the background has not been seen yet */
   var shown=0,since=document.visibilityState==='visible'?Date.now():0;
   var bye=function(){if(since){shown+=Date.now()-since;since=0}if(shown>=1000)ev('leave',Math.round(shown/1000))};

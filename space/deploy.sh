@@ -8,6 +8,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="$(mktemp -d)"
 cp -R "$ROOT/space/." "$BUILD/"
 cp "$ROOT/skills/rubato/scripts/rubato.py" "$BUILD/rubato.py"
+cp "$ROOT/docs/demo/rubato-demo.mp4" "$BUILD/static/demo.mp4"
 HF="uvx --from huggingface_hub hf"
 $HF repos create "$SPACE" --repo-type space --space-sdk docker --public --exist-ok
 $HF upload "$SPACE" "$BUILD" . --repo-type space --exclude "deploy.sh" --commit-message "Deploy Rubato demo"
